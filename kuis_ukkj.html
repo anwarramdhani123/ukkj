@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Soal UKKJ - Manajerial &amp; Sosio Kultural</title>
+<style>
+  :root{
+    --bg:#f7f7f5;
+    --card:#ffffff;
+    --border:#e3e2de;
+    --text:#1f2421;
+    --muted:#6b6f6c;
+    --accent:#2f6f4f;
+    --accent-soft:#eaf3ee;
+    --radio:#2f6f4f;
+    --danger:#b3452f;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+  }
+  header{
+    background:var(--card);
+    border-bottom:1px solid var(--border);
+    padding:24px 16px;
+    text-align:center;
+  }
+  header h1{
+    margin:0 0 6px;
+    font-size:1.4rem;
+    font-weight:700;
+  }
+  header p{
+    margin:0;
+    color:var(--muted);
+    font-size:0.9rem;
+  }
+  #progress-bar-wrap{
+    max-width:760px;
+    margin:16px auto 0;
+    padding:0 16px;
+  }
+  #progress-bar-outer{
+    height:8px;
+    background:var(--border);
+    border-radius:999px;
+    overflow:hidden;
+  }
+  #progress-bar-inner{
+    height:100%;
+    width:0%;
+    background:var(--accent);
+    transition:width .2s ease;
+  }
+  #progress-text{
+    text-align:center;
+    font-size:0.8rem;
+    color:var(--muted);
+    margin-top:6px;
+  }
+  main{
+    max-width:760px;
+    margin:24px auto 80px;
+    padding:0 16px;
+  }
+  .question-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:16px;
+  }
+  .q-meta{
+    font-size:0.75rem;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    color:var(--accent);
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .q-text{
+    font-size:1rem;
+    font-weight:600;
+    margin:0 0 14px;
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .option{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    cursor:pointer;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .option:hover{
+    background:var(--accent-soft);
+  }
+  .option.selected{
+    background:var(--accent-soft);
+    border-color:var(--accent);
+  }
+  .option input{
+    margin-top:3px;
+    accent-color:var(--radio);
+    flex-shrink:0;
+  }
+  .option-label{
+    font-weight:700;
+    color:var(--accent);
+    flex-shrink:0;
+  }
+  .option-text{
+    font-size:0.92rem;
+  }
+  #submit-bar{
+    position:sticky;
+    bottom:0;
+    background:var(--bg);
+    padding:16px 0 8px;
+    text-align:center;
+  }
+  #submit-btn{
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    padding:14px 32px;
+    font-size:1rem;
+    font-weight:700;
+    border-radius:999px;
+    cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,0.12);
+  }
+  #submit-btn:hover{
+    opacity:0.92;
+  }
+  #submit-btn:disabled{
+    background:#b7bab6;
+    cursor:not-allowed;
+    box-shadow:none;
+  }
+  #warning{
+    color:var(--danger);
+    font-size:0.85rem;
+    margin-top:8px;
+    display:none;
+  }
+  #result-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(20,20,18,0.45);
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    z-index:50;
+  }
+  #result-card{
+    background:var(--card);
+    border-radius:16px;
+    padding:32px 28px;
+    max-width:380px;
+    width:100%;
+    text-align:center;
+    box-shadow:0 12px 40px rgba(0,0,0,0.2);
+  }
+  #result-card h2{
+    margin:0 0 4px;
+    font-size:1.1rem;
+    color:var(--muted);
+    font-weight:600;
+  }
+  #result-score{
+    font-size:2.6rem;
+    font-weight:800;
+    color:var(--accent);
+    margin:8px 0;
+  }
+  #result-sub{
+    color:var(--muted);
+    font-size:0.9rem;
+    margin-bottom:20px;
+  }
+  #result-close{
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    padding:10px 24px;
+    border-radius:999px;
+    font-size:0.95rem;
+    font-weight:700;
+    cursor:pointer;
+  }
+  #retry-btn{
+    background:none;
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:9px 22px;
+    border-radius:999px;
+    font-size:0.9rem;
+    cursor:pointer;
+    margin-top:10px;
+  }
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:0.78rem;
+    padding-bottom:24px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Latihan Soal UKKJ Guru</h1>
+  <p>Manajerial dan Sosio Kultural &mdash; Ahli Pertama ke Ahli Muda</p>
+</header>
+
+<div id="progress-bar-wrap">
+  <div id="progress-bar-outer"><div id="progress-bar-inner"></div></div>
+  <div id="progress-text">0 dari 74 soal terjawab</div>
+</div>
+
+<main id="quiz-container"></main>
+
+<div id="submit-bar">
+  <button id="submit-btn">Submit Jawaban</button>
+  <div id="warning">Masih ada soal yang belum dijawab. Silakan lengkapi dahulu.</div>
+</div>
+
+<footer>Skor tiap opsi mengikuti pembahasan pada kunci jawaban (rentang nilai 1&ndash;4).</footer>
+
+<div id="result-overlay">
+  <div id="result-card">
+    <h2>Hasil Anda</h2>
+    <div id="result-score">0 / 0</div>
+    <div id="result-sub">Skor sekian dari sekian</div>
+    <div>
+      <button id="result-close">Lihat Jawaban</button><br>
+      <button id="retry-btn">Ulangi Kuis</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"no": 1, "section": "Manajerial dan Sosio Kultural", "text": "Dalam situasi di mana atasan meminta Anda untuk memutuskan diterima atau tidaknya pelamar yang sedang menjalani seleksi di perusahaan karena atasan berhalangan hadir, pilihan terbaik yang saya lakukan adalah", "options": [{"label": "A", "text": "Meminta bantuan teman untuk membantu seleksi", "score": 1}, {"label": "B", "text": "Mengadakan tes tertulis dan wawancara singkat dengan pelamar", "score": 3}, {"label": "C", "text": "Melakukan proses seleksi karyawan seperti biasa", "score": 2}, {"label": "D", "text": "Melakukan tes tertulis, wawancara, dan mengambil keputusan", "score": 4}]}, {"no": 2, "section": "Manajerial dan Sosio Kultural", "text": "Ketika masalah terkait dengan hal-hal yang menjadi tanggung jawab saya muncul dalam pekerjaan, sikap yang saya ambil biasanya adalah…", "options": [{"label": "A", "text": "Mengambil tanggung jawab penuh", "score": 4}, {"label": "B", "text": "Membiarkan masalah berlanjut", "score": 1}, {"label": "C", "text": "Mencari orang lain yang bersalah", "score": 2}, {"label": "D", "text": "Memikirkan kemungkinan keterlibatan pihak lain", "score": 3}]}, {"no": 3, "section": "Manajerial dan Sosio Kultural", "text": "Ketika muncul suatu masalah dalam pekerjaan yang kebetulan ada kaitannya dengan hal-hal yang menjadi kewajiban saya, maka saya…", "options": [{"label": "A", "text": "Akan bertanggung jawab", "score": 4}, {"label": "B", "text": "Membiarkan masalah tetap berlangsung", "score": 1}, {"label": "C", "text": "Melihat dulu adakah orang lain yang bersalah", "score": 2}, {"label": "D", "text": "Mungkin ada pihak lain harus bertanggung jawab", "score": 3}]}, {"no": 4, "section": "Manajerial dan Sosio Kultural", "text": "Setelah menyelesaikan pekerjaan tertentu, saya ...", "options": [{"label": "A", "text": "Langsung melakukan aktivitas lain", "score": 3}, {"label": "B", "text": "Istirahat sejenak", "score": 2}, {"label": "C", "text": "Mengakses situs jejaring sosial seperti Facebook untuk mengetahui kabar terbaru dari kerabat dan kawan saya", "score": 1}, {"label": "D", "text": "Meneliti pekerjaan tersebut apakah masih ada kekeliruan, lalu melakukan aktivitas lain", "score": 4}]}, {"no": 5, "section": "Manajerial dan Sosio Kultural", "text": "Jika mengalami kegagalan dalam rangka mencoba sesuatu maka saya", "options": [{"label": "A", "text": "Mencari bantuan untuk jalan keluar", "score": 2}, {"label": "B", "text": "Berusaha terus untuk mencoba lagi sampai berhasil", "score": 4}, {"label": "C", "text": "Kecewa tetapi masih ada semangat untuk mencoba", "score": 3}, {"label": "D", "text": "Merasa kehilangan semangat untuk memulai", "score": 1}]}, {"no": 6, "section": "Manajerial dan Sosio Kultural", "text": "Ketika saya diminta melakukan pekerjaan berat, saya...", "options": [{"label": "A", "text": "Memikirkannya terlebih dahulu untuk menerimanya", "score": 3}, {"label": "B", "text": "Tetap menerimanya, meskipun tidak suka dengan pekerjaan itu", "score": 2}, {"label": "C", "text": "Merasa tertantang melakukan pekerjaan itu", "score": 4}, {"label": "D", "text": "Menyerahkan pekerjaan tersebut kepada orang lain", "score": 1}]}, {"no": 7, "section": "Manajerial dan Sosio Kultural", "text": "Saya berhasil mengatasi tantangan terutama karena...", "options": [{"label": "A", "text": "Saya mencoba hal-hal yang tidak berisiko", "score": 2}, {"label": "B", "text": "Saya berani mencoba dengan segala risiko", "score": 3}, {"label": "C", "text": "Saya tidak putus asa menghadapi kegagalan", "score": 4}, {"label": "D", "text": "Saya mendapat bantuan dari lingkungan", "score": 1}]}, {"no": 8, "section": "Manajerial dan Sosio Kultural", "text": "Jika ada kesempatan untuk berkompetisi dalam bidang yang saya senangi, maka saya…", "options": [{"label": "A", "text": "Mengalahkan pesaing dengan meningkatkan diri", "score": 4}, {"label": "B", "text": "Ikut hanya jika ada kemungkinan menang", "score": 2}, {"label": "C", "text": "Berusaha keras mengalahkan pesaing dengan cara mencari kelemahan mereka", "score": 3}, {"label": "D", "text": "Lebih baik tidak usah ikut karena khawatir akan kalah", "score": 1}]}, {"no": 9, "section": "Manajerial dan Sosio Kultural", "text": "Pagi ini Anda meminta bawahan Anda untuk melakukan tinjauan ke lokasi proyek yang menjadi tanggung jawab Anda. Namun bawahan Anda kembali mengingkari janjinya dengan alasan yang kurang masuk akal, padahal ini pekerjaan penting demi menjaga nama baik perusahaan. Sikap Anda adalah…", "options": [{"label": "A", "text": "Tidak lagi memberinya maaf karena sudah keterlaluan", "score": 2}, {"label": "B", "text": "Berhenti mempercayainya sejak kejadian pertama", "score": 1}, {"label": "C", "text": "Melaporkan hal ini kepada pemilik perusahaan agar diberi hukuman", "score": 3}, {"label": "D", "text": "Berani berkata tegas dengan menegurnya agar bertanggung jawab", "score": 4}]}, {"no": 10, "section": "Manajerial dan Sosio Kultural", "text": "Hari ini hari terakhir Anda bekerja sebelum cuti seminggu menjenguk orang tua suami/istri yang sedang dilanda musibah. Sebelum cuti Anda harus menyelesaikan tugas penting, namun atasan tiba-tiba mengajak Anda ke kantin untuk mengobrol soal pekerjaan sambil makan di jam kerja. Apa yang Anda lakukan?", "options": [{"label": "A", "text": "Menyetujuinya dan segera ke kantin", "score": 2}, {"label": "B", "text": "Menyelesaikan tugas penting dulu, baru menyusul ke kantin", "score": 3}, {"label": "C", "text": "Menolak ke kantin dan mengingatkan atasan dengan sopan agar menjaga profesionalisme kerja", "score": 4}, {"label": "D", "text": "Meminta rekan kerja lain menggantikan menemani atasan di kantin", "score": 1}]}, {"no": 11, "section": "Manajerial", "text": "Anda seorang manajer. Sudah beberapa bulan ada karyawan yang tidak bekerja dengan baik dan menghambat aktivitas perusahaan, meski beban kerjanya sudah sesuai prosedur dan sudah diberi kesempatan perbaikan serta pelatihan namun tidak ada perubahan. Yang Anda lakukan adalah…", "options": [{"label": "A", "text": "Memberikan kesempatan lagi karena setiap karyawan berhak atas hal itu", "score": 1}, {"label": "B", "text": "Terpaksa mencari penggantinya agar kinerja perusahaan membaik", "score": 2}, {"label": "C", "text": "Memberhentikannya dan memastikan semua keputusan terdokumentasi", "score": 4}, {"label": "D", "text": "Memberhentikan karyawan tersebut karena tidak bekerja dengan baik", "score": 3}]}, {"no": 12, "section": "Manajerial", "text": "Anda seorang customer service rumah sakit pemerintah. Seorang ibu tua menanyakan prosedur BPJS untuk rawat inap anaknya yang sakit dan butuh perawatan segera. Setelah dijelaskan berulang kali dengan bahasa sederhana, ibu tersebut tetap kebingungan dan tidak paham. Bagaimana sikap Anda?", "options": [{"label": "A", "text": "Menjelaskan pelan-pelan dengan bahasa mudah dipahami", "score": 1}, {"label": "B", "text": "Menjelaskan perlahan tahapan demi tahapan dengan bahasa santun", "score": 2}, {"label": "C", "text": "Meminta ibu tersebut memanggil salah satu anggota keluarganya agar bisa dijelaskan kepadanya", "score": 4}, {"label": "D", "text": "Meminta teman yang lebih berpengalaman untuk melayani", "score": 3}]}, {"no": 13, "section": "Manajerial", "text": "Beberapa minggu lalu atasan Anda memberitahu akan menandatangani kontrak dengan klien baru dalam beberapa minggu ke depan, namun tampaknya lupa karena sibuk dan sering ke luar kota. Sebagai asisten, yang akan Anda lakukan adalah....", "options": [{"label": "A", "text": "Mengingatkan atasan bahwa punya rencana bertemu klien", "score": 2}, {"label": "B", "text": "Membuat rencana pertemuan dan memberitahu atasan untuk disetujui", "score": 4}, {"label": "C", "text": "Membuat rencana pertemuan dengan klien atasan dan memberitahukannya", "score": 3}, {"label": "D", "text": "Memberitahu atasan bahwa dia harus bertemu klien dalam waktu dekat", "score": 1}]}, {"no": 14, "section": "Manajerial", "text": "Rekan tim kerja Anda dimarahi atasan karena terlambat beberapa menit mengumpulkan tugas tim, karena harus meng-assembly pekerjaan tim yang juga semuanya terlambat mengumpulkan. Sikap Anda adalah…", "options": [{"label": "A", "text": "Minta maaf kepada teman karena keterlambatan juga disebabkan anggota tim lain", "score": 2}, {"label": "B", "text": "Mengakui kesalahan kepada atasan jika Anda juga turut berkontribusi pada masalah tersebut", "score": 4}, {"label": "C", "text": "Mengakui kesalahan kepada teman dan berjanji tidak mengulanginya", "score": 3}, {"label": "D", "text": "Mengajak rekan membicarakannya dan menghiburnya", "score": 1}]}, {"no": 15, "section": "Manajerial", "text": "Teknologi informasi bermanfaat mempermudah penyampaian informasi di perusahaan, namun juga dapat disalahgunakan karyawan untuk hal yang bertentangan dengan tujuan perusahaan. Bagaimana sikap Anda sebagai pimpinan?", "options": [{"label": "A", "text": "Mempelajari teknologi tersebut kemudian menerapkan pada perusahaan", "score": 1}, {"label": "B", "text": "Membuat batasan-batasan pada teknologi tersebut agar tidak disalahgunakan kemudian menerapkannya", "score": 4}, {"label": "C", "text": "Akan mempelajari, membuat batasan-batasan, kemudian menerapkan", "score": 2}, {"label": "D", "text": "Mencari informasi cara penggunaan teknologi dan cara membuat batasan lalu menerapkannya", "score": 3}]}, {"no": 16, "section": "Manajerial", "text": "Anda hampir tiap minggu dinas ke luar kota dan perlu menyiapkan banyak barang termasuk dokumen penting, tapi Anda agak pelupa sehingga barang sering tertinggal, rusak, atau hilang. Sikap Anda adalah....", "options": [{"label": "A", "text": "Menyiapkannya jauh-jauh hari agar tidak lupa", "score": 1}, {"label": "B", "text": "Selalu membawa dokumen cadangan di tempat berbeda", "score": 2}, {"label": "C", "text": "Menyimpan dengan sistem online agar bisa diakses di mana saja", "score": 4}, {"label": "D", "text": "Menyimpan dokumen di dalam hard disk", "score": 3}]}, {"no": 17, "section": "Manajerial", "text": "Anda mendapat tawaran kerja freelance tanpa supervisi ketat, dibayar berdasarkan lama waktu pengerjaan. Saat menyatakan jam kerjanya, maka Anda .....", "options": [{"label": "A", "text": "Menyatakan durasi waktu pengerjaan yang tepat", "score": 4}, {"label": "B", "text": "Memberikan kelonggaran waktu yang sedikit panjang untuk mengerjakannya", "score": 1}, {"label": "C", "text": "Sedikit di atas estimasi durasi agar tidak terganggu memikirkan batas waktu", "score": 2}, {"label": "D", "text": "Sedikit di atas estimasi waktu karena ingin mengerjakan sebaik mungkin", "score": 3}]}, {"no": 18, "section": "Manajerial", "text": "Anda ditugaskan kunjungan dinas bersama rekan kerja selama seminggu. Menjelang dua hari akhir, rekan kerja baru ingat ada pekerjaan penting di kantor yang harus diselesaikan. Respons Anda terhadap kondisi rekan kerja Anda ......", "options": [{"label": "A", "text": "Menanyakan pekerjaan yang belum diselesaikan untuk mengetahui urgensinya; jika penting sarankan minta bantuan rekan lain, jika harus dia sendiri, sarankan segera kembali dan Anda siap menyelesaikan kunjungan sendirian", "score": 4}, {"label": "B", "text": "Memintanya fokus pada kunjungan kerja; pekerjaan bisa dikerjakan saat libur akhir pekan sepulang dinas", "score": 2}, {"label": "C", "text": "Menyarankan tetap fokus pada perjalanan dinas karena itu juga tanggung jawabnya", "score": 1}, {"label": "D", "text": "Meminta dia memilih antara melanjutkan perjalanan dinas atau segera kembali ke kantor", "score": 3}]}, {"no": 19, "section": "Manajerial", "text": "Anda baru lulus cumlaude dan diterima bekerja di perusahaan pinggiran kota. Anda merasa tinggal di pinggiran kota tidak nyaman (transportasi, fasilitas kesehatan, hiburan terbatas), tapi jadi sering tiba tepat waktu di kantor. Bagaimana sikap Anda?", "options": [{"label": "A", "text": "Mencoba bertahan semampunya tinggal di pinggiran kota karena dekat lokasi perusahaan", "score": 2}, {"label": "B", "text": "Mencari cara agar dapat menikmati kehidupan di daerah pinggiran kota yang dekat pekerjaan Anda", "score": 4}, {"label": "C", "text": "Berusaha bekerja lebih giat dengan harapan mendapat fasilitas rumah dari kantor", "score": 1}, {"label": "D", "text": "Menerima ini sebagai risiko pekerjaan dan berusaha tetap nyaman tinggal di pinggiran", "score": 3}]}, {"no": 20, "section": "Manajerial", "text": "Kantor Anda lembur karena ada deadline yang harus disampaikan atasan pada rapat pimpinan. Namun Anda punya pekerjaan sampingan rutin yang sudah terjadwal. Sikap Anda dalam menghadapi kondisi tersebut adalah .....", "options": [{"label": "A", "text": "Meminta izin tidak lembur karena sudah banyak rekan lain bersedia lembur", "score": 1}, {"label": "B", "text": "Ikut lembur dan meninggalkan pekerjaan sampingan yang telah dijadwalkan", "score": 3}, {"label": "C", "text": "Menerima permintaan lembur karena itu tanggung jawab dan hasil kerja tim adalah kinerja unit", "score": 4}, {"label": "D", "text": "Terima lembur sambil mengerjakan pekerjaan sampingan, namun pekerjaan kantor lebih diprioritaskan", "score": 2}]}, {"no": 21, "section": "Manajerial", "text": "Banyak karyawan berprestasi di perusahaan Anda mengundurkan diri karena tidak diberi kesempatan pengembangan diri, sementara keuangan perusahaan sedang tidak mendukung untuk hal itu. Sikap Anda adalah....", "options": [{"label": "A", "text": "Memberikan karyawan kesempatan pengembangan diri dengan mengikutkan pelatihan", "score": 1}, {"label": "B", "text": "Menerima keadaan karena kondisi keuangan perusahaan tidak mendukung", "score": 2}, {"label": "C", "text": "Pimpinan sendiri memberikan pembekalan agar karyawan bisa berkembang", "score": 4}, {"label": "D", "text": "Pemilik perusahaan seharusnya lebih peka dan memfasilitasi pengembangan diri karyawan", "score": 3}]}, {"no": 22, "section": "Manajerial", "text": "Kenzi sering lupa jadwal rapat di perusahaannya dan disarankan menggunakan Google Kalender di smartphone-nya. Sikap Kenzi menyikapinya...", "options": [{"label": "A", "text": "Baru mulai mencoba, tapi belum yakin 100% langsung menggunakan teknologi saat sangat padat kegiatan", "score": 1}, {"label": "B", "text": "Langsung menggunakan teknologi yang disarankan, tanpa tapi, tanpa nanti", "score": 4}, {"label": "C", "text": "Masih ragu, hanya menggali manfaatnya, tidak langsung menggunakan", "score": 3}, {"label": "D", "text": "Merinci setiap kegiatannya", "score": 2}]}, {"no": 23, "section": "Manajerial", "text": "Anda diminta atasan membantu di kantor akhir pekan menyelesaikan tugas penting. Dalam perjalanan, kendaraan yang Anda tumpangi tiba-tiba rusak dan perlu diperbaiki, sementara atasan menelepon berulang kali meminta Anda segera datang. Apa yang akan Anda lakukan?", "options": [{"label": "A", "text": "Berusaha secepatnya ke kantor dengan berjalan kaki", "score": 3}, {"label": "B", "text": "Menunggu kendaraan selesai diperbaiki dan meminta atasan menunggu", "score": 2}, {"label": "C", "text": "Berjalan kaki sambil berusaha mencari tumpangan untuk ke kantor", "score": 4}, {"label": "D", "text": "Meminta pengemudi kendaraan memperbaiki kendaraannya dengan cepat", "score": 1}]}, {"no": 24, "section": "Manajerial", "text": "Anda baru dimutasi ke cabang baru di luar kota dengan tanggung jawab lebih besar untuk memajukan perusahaan, namun cabang tersebut diisi karyawan baru yang belum berpengalaman. Yang Anda lakukan adalah…", "options": [{"label": "A", "text": "Memberitahukan kepada karyawan baru terkait pekerjaan yang harus mereka kerjakan", "score": 3}, {"label": "B", "text": "Menyuruh mereka membaca semua tugas mereka dan menerapkannya", "score": 2}, {"label": "C", "text": "Meminta mereka bekerja maksimal dan loyal terhadap perusahaan", "score": 1}, {"label": "D", "text": "Mengomunikasikan sasaran perusahaan dan memotivasi staf untuk mencapainya", "score": 4}]}, {"no": 25, "section": "Manajerial", "text": "Anda karyawan baru dengan gaji masa percobaan yang pas-pasan, ditambah ajakan rutin pacar untuk nonton dan Anda termasuk orang yang boros sehingga pengeluaran kadang lebih besar dari pemasukan. Sikap Anda adalah…", "options": [{"label": "A", "text": "Berusaha sekuat tenaga untuk berhemat agar gaji cukup tiap bulan", "score": 1}, {"label": "B", "text": "Menghemat pengeluaran dan membeli hal yang dibutuhkan saja", "score": 2}, {"label": "C", "text": "Membuat perencanaan untuk mengontrol keuangan", "score": 4}, {"label": "D", "text": "Berhemat dan menabung setiap habis gajian", "score": 3}]}, {"no": 26, "section": "Manajerial", "text": "Musim kemarau membuat warga di daerah Anda harus berhemat air, dan aliran PDAM sering mati terutama pagi hari saat semua orang membutuhkannya. Hal apa yang akan Anda lakukan?", "options": [{"label": "A", "text": "Mengajukan protes kepada PDAM agar aliran air tidak mati pada pagi hari", "score": 2}, {"label": "B", "text": "Menggunakan air seadanya untuk memasak dan mandi sebelum berangkat kerja", "score": 1}, {"label": "C", "text": "Meminta suami/istri membeli air galon setiap harinya untuk kebutuhan keluarga", "score": 3}, {"label": "D", "text": "Menampung air di malam hari sebagai cadangan untuk kebutuhan di pagi hari", "score": 4}]}, {"no": 27, "section": "Sosio Kultural", "text": "Saya dan teman-teman bersepakat pergi ke perpustakaan kota bersama. Saya dan seorang teman sudah menunggu 1 jam. Dua teman lain datang terlambat karena membantu ibu-ibu yang keserempet mobil dan pengemudinya kabur. Maka yang akan saya lakukan adalah....", "options": [{"label": "A", "text": "Menyuruh mereka duduk dan menanyakan permasalahan yang terjadi dan kondisi mereka", "score": 4}, {"label": "B", "text": "Memberitahu bahwa lain kali mereka tidak akan ditunggu jika terlambat tanpa alasan", "score": 2}, {"label": "C", "text": "Merasa kesal dan kecewa, menyuruh mereka pulang saja dan langsung ke perpustakaan", "score": 1}, {"label": "D", "text": "Mengajak mereka ke perpustakaan kota untuk melupakan peristiwa yang baru terjadi", "score": 3}]}, {"no": 28, "section": "Manajerial", "text": "Tim Anda mengalami kelelahan luar biasa karena hampir setiap hari bekerja lembur. Sebagai ketua yang akan Anda lakukan adalah...", "options": [{"label": "A", "text": "Memberikan janji promosi jabatan", "score": 1}, {"label": "B", "text": "Memberikan bonus akhir tahun sesuai kinerja", "score": 2}, {"label": "C", "text": "Ikut serta bekerja lembur dan memberikan reward yang wajar sebagai wujud memberikan semangat", "score": 4}, {"label": "D", "text": "Memberikan tunjangan lembur", "score": 3}]}, {"no": 29, "section": "Sosio Kultural", "text": "Rekan kerja seangkatan yang sudah akrab dengan Anda ternyata tidak melakukan hormat bendera saat upacara 17 Agustus. Sikap Anda adalah", "options": [{"label": "A", "text": "Melaporkan kepada atasan dan direktur agar rekan tersebut segera dipanggil", "score": 2}, {"label": "B", "text": "Melaporkan dan mengusulkan agar rekan kerja diberi pembinaan ideologi Pancasila", "score": 3}, {"label": "C", "text": "Mengklarifikasi dan menanyakan mengapa rekan kerja tidak melakukan hormat bendera", "score": 4}, {"label": "D", "text": "Langsung menelepon pihak berwajib", "score": 1}]}, {"no": 30, "section": "Sosio Kultural", "text": "Anda dan 3 rekan pegawai baru bertugas di 3 loket berbeda. Anda mendapati rekan di loket 2 melayani seseorang secara tidak ramah dan malas-malasan, padahal biasanya ramah. Rekan Anda mengaku orang itu 'tidak sealiran' dengannya. Sikap Anda adalah .", "options": [{"label": "A", "text": "Memberi penjelasan kepada rekan agar bekerja secara profesional meski tidak sealiran, dan tetap ramah kepada siapapun", "score": 4}, {"label": "B", "text": "Mengambil alih pelayanan pada loket 2 dan melayani orang tersebut meskipun terpaksa", "score": 2}, {"label": "C", "text": "Mengingatkan teman agar memberikan pelayanan maksimal kepada siapapun orangnya", "score": 3}, {"label": "D", "text": "Memanggil orang tersebut dan menginstruksikannya pindah ke loket 1 untuk Anda layani", "score": 1}]}, {"no": 31, "section": "Sosio Kultural", "text": "Anda orang tua baru dengan anak yang masih belia. Di tengah derasnya arus informasi media sosial, upaya Anda untuk membentengi anak dari paham radikalisme sejak dini adalah", "options": [{"label": "A", "text": "Menanamkan semangat kebangsaan dan toleransi", "score": 3}, {"label": "B", "text": "Selektif dalam memilihkan teman bermain kepada anak Anda", "score": 1}, {"label": "C", "text": "Membatasi fitur smartphone anak agar tidak mengakses konten radikalisme", "score": 2}, {"label": "D", "text": "Memberikan pemahaman agama yang baik dan benar secara moderat dan damai", "score": 4}]}, {"no": 32, "section": "Sosio Kultural", "text": "Jika debat yang keras dan sengit terjadi di antara dua rekan di tempat kerja Anda maka…", "options": [{"label": "A", "text": "Membiarkan debat itu berlangsung karena Anda tidak mau ikut campur", "score": 2}, {"label": "B", "text": "Pura-pura tidak mendengar perdebatan tersebut dan cepat berlalu", "score": 1}, {"label": "C", "text": "Bertindak bijaksana dengan menengahi perdebatan agar rekan-rekan Anda tenang kembali", "score": 4}, {"label": "D", "text": "Menyuruh kedua rekan meneruskan perdebatan di luar ruangan kantor", "score": 3}]}, {"no": 33, "section": "Sosio Kultural", "text": "Pada saat rapat orang tua dan guru, Anda terkejut mendengar teman Anda dituduh sebagai orang tua yang buruk, maka…", "options": [{"label": "A", "text": "Secara keras membela teman Anda di depan orang tua lainnya", "score": 1}, {"label": "B", "text": "Tetap diam dalam rapat namun memberitahu teman secara pribadi tentang apa yang Anda dengar", "score": 3}, {"label": "C", "text": "Menengahi masalah dengan bijak dan mencari inti permasalahan serta jalan keluar yang sebenarnya", "score": 4}, {"label": "D", "text": "Mengatakan kepada teman untuk membela diri dengan tegas", "score": 2}]}, {"no": 34, "section": "Sosio Kultural", "text": "Anak Anda takut ke dokter gigi, perasaan takut yang sama juga Anda rasakan, sementara anak Anda perlu diperiksa giginya. Sikap Anda…", "options": [{"label": "A", "text": "Duduk bersamanya dan mencoba menghiburnya sementara dokter gigi bekerja", "score": 4}, {"label": "B", "text": "Mendorongnya ke ruang dokter gigi lalu Anda pergi ke ruang tunggu", "score": 2}, {"label": "C", "text": "Menjadwalkan kembali perawatan sampai Anda dan anak berani menghadapinya", "score": 1}, {"label": "D", "text": "Meminta pasangan menemani anak masuk ke ruang dokter gigi", "score": 3}]}, {"no": 35, "section": "Sosio Kultural", "text": "Saat rapat, atasan tiba-tiba memiliki ide tamasya menantang adrenalin bersama seluruh karyawan kantor. Sikap Anda…", "options": [{"label": "A", "text": "Menerima ide tersebut dengan antusias", "score": 4}, {"label": "B", "text": "Mendorong orang lain untuk bergabung dalam kegembiraan tersebut", "score": 2}, {"label": "C", "text": "Menerima ide tersebut setelah berpikir-pikir dahulu", "score": 3}, {"label": "D", "text": "Beralasan tidak enak badan supaya tidak perlu ikut", "score": 1}]}, {"no": 36, "section": "Manajerial", "text": "Anda menggunakan mobil dinas tanpa sepengetahuan Kepala Bagian Kendaraan pada hari libur, dan tanpa sengaja menabrak pohon hingga kendaraan rusak. Tindakan Anda adalah...", "options": [{"label": "A", "text": "Mengembalikannya diam-diam setelah diperbaiki seadanya di bengkel atas biaya pribadi", "score": 2}, {"label": "B", "text": "Mencoba memperbaiki sendiri kendaraan tersebut", "score": 1}, {"label": "C", "text": "Melaporkan kejadian tersebut kepada pimpinan dan siap menerima hukuman/petunjuk dari pimpinan", "score": 3}, {"label": "D", "text": "Membawa kendaraan ke bengkel, melaporkan kejadian kepada pimpinan, serta menyerahkan segala keputusan kepada pimpinan", "score": 4}]}, {"no": 37, "section": "Manajerial", "text": "Rekan kerja Anda senang pulang lebih cepat dari kantor. Menurut aturan gajinya akan dipotong jika pulang lebih cepat, tapi Anda tahu gajinya masih utuh. Maka Anda akan...", "options": [{"label": "A", "text": "Melaporkan bahwa rekan Anda sering terlambat", "score": 3}, {"label": "B", "text": "Menasihati rekan Anda untuk jujur", "score": 4}, {"label": "C", "text": "Marah dengan teman Anda", "score": 1}, {"label": "D", "text": "Selama tidak mengurangi gaji Anda, maka Anda tidak keberatan", "score": 2}]}, {"no": 38, "section": "Manajerial", "text": "Saat Anda dituduh dan dimarahi oleh atasan sedangkan hal tersebut tidak sesuai dengan keadaan sebenarnya, yang akan Anda lakukan adalah…", "options": [{"label": "A", "text": "Menanggapi pertanyaan dari siapapun tentang isu-isu tersebut", "score": 2}, {"label": "B", "text": "Membiarkannya saja karena nanti juga akan hilang dengan sendirinya", "score": 1}, {"label": "C", "text": "Berusaha menjelaskan keadaan yang sebenarnya", "score": 4}, {"label": "D", "text": "Meminta pertimbangan teman dekat saya", "score": 3}]}, {"no": 39, "section": "Manajerial", "text": "Saya akan menghadiri pernikahan kerabat dari luar kota, bersamaan dengan tugas ulangan, sedangkan minggu lalu saya sudah membolos. Yang akan saya lakukan…", "options": [{"label": "A", "text": "Mempersiapkan diri sejak awal dan membicarakannya dengan guru untuk mengikuti ulangan di hari lain", "score": 4}, {"label": "B", "text": "Belajar sungguh-sungguh dan menjadikannya kesempatan memperbaiki nilai", "score": 3}, {"label": "C", "text": "Meminta orang tua menulis surat izin tidak dapat mengikuti ulangan hari ini", "score": 1}, {"label": "D", "text": "Belajar sungguh-sungguh sambil berdoa mudah-mudahan ada perubahan jadwal", "score": 2}]}, {"no": 40, "section": "Manajerial", "text": "Rekan tim kerja Anda dimarahi atasan karena telat beberapa menit mengumpulkan tugas tim akibat harus meng-assembly pekerjaan, ditambah semua anggota tim juga terlambat mengumpulkan tugas pribadi mereka. Sikap Anda adalah…", "options": [{"label": "A", "text": "Minta maaf kepada teman karena keterlambatan juga disebabkan anggota tim lain", "score": 2}, {"label": "B", "text": "Mengakui kesalahan kepada atasan jika Anda juga turut berkontribusi pada masalah tersebut", "score": 4}, {"label": "C", "text": "Mengakui kesalahan kepada teman dan berjanji tidak akan mengulanginya lagi", "score": 3}, {"label": "D", "text": "Mengajak rekan membicarakannya dan menghiburnya rekan yang dimarahi atasan", "score": 1}]}, {"no": 41, "section": "Manajerial", "text": "Pimpinan Anda membagi pekerja ke dalam beberapa kelompok untuk membuat beberapa proyek secara bersamaan. Anda diamanahi menjadi ketua kelompok, bagaimana Anda menanggapinya?", "options": [{"label": "A", "text": "Menjalankan amanah tersebut dengan baik dan maksimal", "score": 4}, {"label": "B", "text": "Menjalankan seadanya karena bukan pilihan sendiri", "score": 1}, {"label": "C", "text": "Menjalankan dengan bantuan penuh dari anggota lain", "score": 3}, {"label": "D", "text": "Menjalankan sambil ragu dengan kemampuan diri", "score": 2}]}, {"no": 42, "section": "Manajerial", "text": "Anda bersama rekan kerja ditugaskan membeli perlengkapan kantor yang sudah dianggarkan bulan ini. Ternyata uang yang disediakan lebih banyak dari yang dibutuhkan. Apa yang sebaiknya Anda lakukan terhadap sisa dana tersebut?", "options": [{"label": "A", "text": "Mengikuti pendapat rekan kerja tentang sisa dana", "score": 3}, {"label": "B", "text": "Tidak mengambil sesuatu yang bukan hak Anda dan memberi laporan sesuai fakta", "score": 4}, {"label": "C", "text": "Memalsukan laporan dan mengambil dana yang bukan hak Anda", "score": 1}, {"label": "D", "text": "Mengambil dana yang seharusnya tidak diperuntukkan untuk Anda", "score": 2}]}, {"no": 43, "section": "Manajerial", "text": "Anda mendapat kesempatan menjadi pengisi acara peringatan HUT Kemerdekaan RI di Istana Negara, namun di waktu yang sama atasan meminta Anda dinas ke luar kota, maka Anda akan", "options": [{"label": "A", "text": "Menolak tawaran atasan karena sudah lebih dulu menyetujui menjadi pengisi acara HUT Kemerdekaan", "score": 4}, {"label": "B", "text": "Menolak tawaran atasan karena kesempatan itu amat langka buat Anda", "score": 2}, {"label": "C", "text": "Menolak tawaran atasan karena Anda terpilih dari jutaan rakyat Indonesia", "score": 3}, {"label": "D", "text": "Menerima tawaran atasan karena itu merupakan tugas Anda", "score": 1}]}, {"no": 44, "section": "Manajerial", "text": "Kejujuran dalam suatu pekerjaan adalah suatu hal yang ….", "options": [{"label": "A", "text": "Boleh disesuaikan tergantung situasi", "score": 1}, {"label": "B", "text": "Dipegang teguh di setiap kondisi dan situasi yang terjadi", "score": 4}, {"label": "C", "text": "Penting namun bisa dikesampingkan demi hasil", "score": 3}, {"label": "D", "text": "Dilakukan jika menguntungkan diri sendiri", "score": 2}]}, {"no": 45, "section": "Manajerial", "text": "Azmi manajer dengan tujuh bawahan berlatar pendidikan berbeda (SMK, S1, S2). Sebagai manajer apa yang akan dilakukan untuk meningkatkan performa kerja ketujuh bawahan tersebut …", "options": [{"label": "A", "text": "Mengevaluasi kinerja masing-masing individu untuk menemukan cara pengembangan kompetensi yang sesuai kebutuhan", "score": 4}, {"label": "B", "text": "Meminta pendapat atau saran orang lain terlebih dahulu", "score": 3}, {"label": "C", "text": "Memberikan arahan dan bimbingan langsung karena mengetahui hal teknis", "score": 1}, {"label": "D", "text": "Mengidentifikasi keterampilan bekerja dan penyesuaian pekerjaan terlebih dahulu", "score": 2}]}, {"no": 46, "section": "Sosio Kultural", "text": "Anda bermalam di rumah salah seorang warga desa tempat Anda ditugaskan; kamar dan tempat tidurnya sempit apalagi untuk berdua. Anda protes karena tidak diberikan tempat yang nyaman.", "options": [{"label": "A", "text": "Sangat Setuju", "score": 1}, {"label": "B", "text": "Setuju", "score": 2}, {"label": "C", "text": "Tidak Setuju", "score": 3}, {"label": "D", "text": "Sangat Tidak Setuju", "score": 4}]}, {"no": 47, "section": "Sosio Kultural", "text": "Anda anggota unit biasa. Unit Anda dihadapkan situasi rumit yang butuh keputusan saat itu juga, sedangkan pimpinan baru tiba 4 jam lagi. Anda akan menelepon dulu pimpinan lalu mengambil keputusan sesuai arahan dan kondisi saat itu.", "options": [{"label": "A", "text": "Sangat setuju", "score": 4}, {"label": "B", "text": "Setuju", "score": 3}, {"label": "C", "text": "Tidak setuju", "score": 2}, {"label": "D", "text": "Sangat tidak setuju", "score": 1}]}, {"no": 48, "section": "Sosio Kultural", "text": "Tim kerja Anda mengalami penurunan produktivitas kerja, maka Anda memotong gaji tim tersebut.", "options": [{"label": "A", "text": "Sangat setuju", "score": 1}, {"label": "B", "text": "Setuju", "score": 2}, {"label": "C", "text": "Tidak setuju", "score": 3}, {"label": "D", "text": "Sangat tidak setuju", "score": 4}]}, {"no": 49, "section": "Sosio Kultural", "text": "Anda memiliki rekan yang senang mengomentari cara berpakaian orang lain, dan Anda pernah ia komentari. Saya menerima beberapa kritikan yang saya rasa memang perlu saya ubah.", "options": [{"label": "A", "text": "Sangat setuju", "score": 4}, {"label": "B", "text": "Setuju", "score": 3}, {"label": "C", "text": "Tidak setuju", "score": 2}, {"label": "D", "text": "Sangat tidak setuju", "score": 1}]}, {"no": 50, "section": "Sosio Kultural", "text": "Anda sekeluarga berkurban dan membagikannya ke tetangga 1 RW, salah satunya beragama Kristen, ramah namun disegani karena kaya. Saudara Anda bilang tidak perlu memberi daging padanya, tapi Anda tetap memberi karena niat baik dan sikap harmonis bertetangga.", "options": [{"label": "A", "text": "Sangat setuju", "score": 4}, {"label": "B", "text": "Setuju", "score": 3}, {"label": "C", "text": "Tidak setuju", "score": 2}, {"label": "D", "text": "Sangat tidak setuju", "score": 1}]}, {"no": 51, "section": "Sosio Kultural", "text": "Saat Anda sedang berpendapat di depan atasan, tiba-tiba rekan Anda memotong dan menyanggah pendapat Anda. Anda menegurnya dengan kasar karena telah memotong saat sedang berbicara.", "options": [{"label": "A", "text": "Sangat setuju", "score": 1}, {"label": "B", "text": "Setuju", "score": 2}, {"label": "C", "text": "Tidak setuju", "score": 3}, {"label": "D", "text": "Sangat tidak setuju", "score": 4}]}, {"no": 52, "section": "Sosio Kultural", "text": "Seorang teman kelompok saya sering sakit sehingga tidak dapat aktif dalam kelompok. Saya akan memberi tugas yang mampu ia selesaikan.", "options": [{"label": "A", "text": "Sangat Setuju", "score": 4}, {"label": "B", "text": "Setuju", "score": 3}, {"label": "C", "text": "Tidak Setuju", "score": 2}, {"label": "D", "text": "Sangat Tidak Setuju", "score": 1}]}, {"no": 53, "section": "Sosio Kultural", "text": "Saya dan teman-teman menunggu 1 jam di perpustakaan. Dua teman terlambat karena membantu ibu-ibu korban serempetan mobil yang ditinggal pengemudinya. Saya merasa kesal, menyuruh mereka pulang saja dan langsung ke perpustakaan sendiri.", "options": [{"label": "A", "text": "Sangat Setuju", "score": 1}, {"label": "B", "text": "Setuju", "score": 2}, {"label": "C", "text": "Tidak Setuju", "score": 3}, {"label": "D", "text": "Sangat Tidak Setuju", "score": 4}]}, {"no": 54, "section": "Sosio Kultural", "text": "Anda kuliah di kampus inklusi dengan mahasiswa beragam ras, etnis, budaya, latar belakang, termasuk disabilitas. Anda terpilih memimpin sebuah penelitian dan harus membentuk tim. Pertimbangan Anda memilih anggota adalah latar belakang budaya dan kebiasaan.", "options": [{"label": "A", "text": "Sangat setuju", "score": 1}, {"label": "B", "text": "Setuju", "score": 2}, {"label": "C", "text": "Tidak setuju", "score": 3}, {"label": "D", "text": "Sangat tidak setuju", "score": 4}]}, {"no": 55, "section": "Kompetensi Teknis", "text": "Anda memiliki satu peserta didik dengan kemampuan terbatas dibanding teman sekelasnya. Anda sudah mencoba berbagai cara namun ia masih kebingungan memahami materi. Langkah yang Anda lakukan ialah", "options": [{"label": "A", "text": "Meminta siswa pindah sekolah yang cocok dengan gaya belajarnya", "score": 1}, {"label": "B", "text": "Melanjutkan materi di kelas karena jumlah yang kurang paham tidak signifikan", "score": 2}, {"label": "C", "text": "Berdiskusi dengan guru lain dan orang tua peserta didik tentang karakteristik dan gaya belajarnya", "score": 4}, {"label": "D", "text": "Meminta teman-temannya membantu memahami materi pelajaran", "score": 3}]}, {"no": 57, "section": "Kompetensi Teknis", "text": "Pekan depan Anda akan memutar film pendek sebagai pembelajaran di kelas. Biasanya Anda menggunakan metode ceramah, padahal sekolah menyediakan laptop, LCD, proyektor, dan media presentasi yang mendukung. Langkah yang Anda lakukan ialah....", "options": [{"label": "A", "text": "Menggunakan laptop untuk memutar film agar peserta didik bisa langsung menonton di kelas", "score": 4}, {"label": "B", "text": "Menceritakan keseluruhan alur cerita film pendek tanpa ada yang terlewat", "score": 2}, {"label": "C", "text": "Tetap menggunakan metode ceramah agar peserta didik langsung mengetahui inti film", "score": 3}, {"label": "D", "text": "Memutar film pendek secara langsung dengan media presentasi yang mendukung", "score": 1}]}, {"no": 58, "section": "Kompetensi Teknis", "text": "Pak Haryo bercerita ada peserta didik yang sengaja melemparkan penghapus ke arahnya saat menghadap papan tulis, membuat teman-temannya tertawa. Pak Haryo meminta saran mengenai konsekuensi yang layak. Saran Anda ialah...", "options": [{"label": "A", "text": "Peserta didik diberi konsekuensi seperti menulis permintaan maaf di beberapa lembar kertas", "score": 3}, {"label": "B", "text": "Memberikan pemahaman kepada peserta didik bahwa dirinya bersalah dan layak diberi konsekuensi", "score": 4}, {"label": "C", "text": "Peserta didik dikeluarkan dari kelas untuk beberapa pertemuan", "score": 1}, {"label": "D", "text": "Lebih sabar dan memberikan konsekuensi positif seperti merangkum buku tentang adab", "score": 2}]}, {"no": 59, "section": "Kompetensi Teknis", "text": "Pak Dodi ditunjuk sekolah mengikuti lomba dan sering meninggalkan kelas untuk latihan, sehingga banyak pokok bahasan tidak tersampaikan dan peserta didik kehilangan alur pengetahuan. Upaya yang Anda lakukan ialah...", "options": [{"label": "A", "text": "Meminta guru lain menggantikan tugas pengajaran Pak Dodi", "score": 4}, {"label": "B", "text": "Menyarankan Pak Dodi melaksanakan tugas pengajaran saja", "score": 3}, {"label": "C", "text": "Memberikan sanksi kepada Pak Dodi karena sering meninggalkan kelas", "score": 1}, {"label": "D", "text": "Melakukan pendampingan secara intens kepada Pak Dodi", "score": 2}]}, {"no": 60, "section": "Kompetensi Teknis", "text": "Anda mengajarkan kemampuan berbicara di ruang publik melalui mendongeng sebagai praktik penilaian, yang butuh latihan dan masukan dari orang berpengalaman. Untuk mengoptimalkan waktu berlatih di luar kelas, yang akan Anda lakukan ialah...", "options": [{"label": "A", "text": "Mengimbau peserta didik berkreasi menemukan cara paling pas untuk berlatih", "score": 3}, {"label": "B", "text": "Mengajak orang tua turut serta mendampingi latihan mendongeng", "score": 4}, {"label": "C", "text": "Menyarankan peserta didik berlatih dalam kelompok sepulang sekolah", "score": 2}, {"label": "D", "text": "Mengimbau peserta didik mengikuti les mendongeng di luar jam sekolah", "score": 1}]}, {"no": 61, "section": "Kompetensi Teknis", "text": "Saat mengawasi aktivitas kelompok, salah satu peserta didik tiba-tiba jatuh sakit dan tidak sadarkan diri. Tindakan Anda sebagai guru untuk mengatasi kejadian tersebut adalah...", "options": [{"label": "A", "text": "Meminta salah satu peserta didik memanggil ambulans sambil memastikan peserta didik yang tidak sadar tidak terganggu oleh yang lain", "score": 4}, {"label": "B", "text": "Memeriksa peserta didik yang tidak sadar dan meminta yang lain tetap bekerja, sementara Anda merawatnya sendirian", "score": 1}, {"label": "C", "text": "Memanggil ambulans dan meninggalkan peserta didik lainnya tanpa pengawasan", "score": 2}, {"label": "D", "text": "Meminta peserta didik lain membantu merawat sementara Anda memanggil ambulans", "score": 3}]}, {"no": 62, "section": "Kompetensi Teknis", "text": "Sekolah Anda memiliki keragaman rendah sehingga Anda khawatir dimensi Kebhinekaan Global belum dimiliki peserta didik. Tindakan yang akan Anda lakukan ialah...", "options": [{"label": "A", "text": "Memutarkan video dokumenter kesenian lokal, memberi waktu berdiskusi, mengamati keaktifan, dan meminta refleksi peserta didik", "score": 4}, {"label": "B", "text": "Menjelaskan keragaman budaya Indonesia dan meningkatkan kebanggaan sebagai bangsa Indonesia", "score": 2}, {"label": "C", "text": "Mengajak guru-guru berbeda suku berbagi pengalaman tentang keberagaman saat jam pelajaran Anda", "score": 3}, {"label": "D", "text": "Memberikan tugas presentasi kelompok tentang keberagaman budaya Indonesia sekreatif mungkin", "score": 1}]}, {"no": 63, "section": "Kompetensi Teknis", "text": "Pak Adi bersama beberapa guru muda menyampaikan kesulitan menulis karya tulis, padahal itu syarat naik pangkat. Anda pernah mengalami kesulitan yang sama dan sudah punya beberapa karya tulis. Tindakan yang akan Anda lakukan ialah...", "options": [{"label": "A", "text": "Membuka sesi berbagi pengalaman, tips, dan pelatihan membuat karya tulis bagi guru yang membutuhkan", "score": 4}, {"label": "B", "text": "Berbagi cerita susahnya administrasi kenaikan pangkat dulu dibanding masa kini", "score": 2}, {"label": "C", "text": "Membiarkan guru secara mandiri menemukan solusi agar lebih ahli", "score": 1}, {"label": "D", "text": "Mengusulkan guru-guru mengikuti diklat daripada menulis karya tulis", "score": 3}]}, {"no": 64, "section": "Kompetensi Teknis", "text": "Peserta didik X dan Y berkelahi hingga kursi rusak. Tak ada yang mengaku, namun peserta didik lain (F) memberitahu bahwa Y merusak kursi dan mereka berkelahi karena X mengolok-olok Y. Upaya menyelesaikan masalah tanpa menimbulkan masalah baru adalah...", "options": [{"label": "A", "text": "Meminta kedua peserta didik mengungkapkan kejujuran melalui diskusi bersama, meyakinkan Anda akan menjaga dan menghargai kejujuran mereka", "score": 4}, {"label": "B", "text": "Memberi hukuman kepada kedua peserta didik sebagai bahan refleksi bersama", "score": 2}, {"label": "C", "text": "Meminta kedua peserta didik mengungkapkan kejujuran didampingi saksi peserta didik lain", "score": 3}, {"label": "D", "text": "Memanggil kedua orang tua peserta didik untuk berdiskusi sebagai bahan refleksi", "score": 1}]}, {"no": 65, "section": "Kompetensi Teknis", "text": "Anda sering melihat seorang guru mengunjungi warung di luar sekolah untuk makan siang dan merokok saat istirahat, tidak melanggar aturan tapi sering dilihat peserta didik dan dikhawatirkan dianggap wajar. Tindakan Anda sebagai rekan sejawat ialah ...", "options": [{"label": "A", "text": "Menasihati peserta didik agar tidak mencontoh perilaku merokok guru tersebut", "score": 4}, {"label": "B", "text": "Memberikan teguran kepada guru karena kebiasaannya dapat dicontoh peserta didik", "score": 3}, {"label": "C", "text": "Menyarankan guru merokok di rumah saja atau di tempat yang sepi", "score": 2}, {"label": "D", "text": "Memaklumi kebiasaan guru tersebut karena tidak melanggar aturan", "score": 1}]}, {"no": 66, "section": "Kompetensi Teknis", "text": "Bu Sari baru lulus dan langsung membantu mengajar dengan pengalaman minim, namun ingin memberikan kinerja maksimal sambil menjaga komunikasi baik dengan guru senior. Hal yang sepatutnya Bu Sari lakukan ialah.", "options": [{"label": "A", "text": "Menjalani rutinitas baru menyesuaikan ritme sekolah dan segera menunjukkan kinerja serta kemampuan berinteraksi", "score": 4}, {"label": "B", "text": "Melaksanakan tugas sesuai batasan tanggung jawab yang telah disepakati sejak awal bergabung", "score": 2}, {"label": "C", "text": "Mengikuti hal-hal yang sudah dilakukan guru dan tenaga kependidikan lain karena pengetahuannya masih minim", "score": 1}, {"label": "D", "text": "Mencermati dan menganalisis kekuatan serta kelemahan dinamika sekolah agar lebih terarah menentukan sikap", "score": 3}]}, {"no": 67, "section": "Kompetensi Teknis", "text": "Dua peserta didik sering asyik sendiri hingga gaduh saat Anda menerangkan. Berbagai tindakan sudah dilakukan (menegur, memindah tempat duduk, dsb) namun tetap saja. Tindakan Anda ialah ....", "options": [{"label": "A", "text": "Melaksanakan pengajaran seperti biasa, menerima bahwa mereka tidak dapat diubah, hanya bertindak jika sudah terlalu gaduh", "score": 1}, {"label": "B", "text": "Mengevaluasi setiap tindakan, memadukannya hingga tercapai situasi kelas kondusif, dan menyepakati komitmen bersama", "score": 4}, {"label": "C", "text": "Berdiskusi dengan rekan guru lain terkait perilaku kedua anak untuk mencari alternatif solusi", "score": 3}, {"label": "D", "text": "Mewujudkan tindakan yang sudah dipikirkan, seperti memberi tugas khusus dikerjakan di luar kelas", "score": 2}]}, {"no": 68, "section": "Kompetensi Teknis", "text": "Sekolah Anda biasanya juara kesenian tingkat Kabupaten, tapi tahun ini gagal dipertahankan dan direbut sekolah lain, membuat peserta didik yang berlomba terbebani dan dicibir. Sikap yang Anda lakukan ialah ..", "options": [{"label": "A", "text": "Memberikan uang administrasi kepada juri agar cepat mengubah keputusan juara", "score": 1}, {"label": "B", "text": "Menenangkan dan mengapresiasi peserta didik yang telah berjuang maksimal", "score": 4}, {"label": "C", "text": "Meminta juri mengevaluasi kembali barangkali ada kesalahan penilaian", "score": 2}, {"label": "D", "text": "Menasihati peserta didik untuk bersabar dan yakin kepada Tuhan Yang Maha Esa", "score": 3}]}, {"no": 69, "section": "Kompetensi Teknis", "text": "Berdasarkan refleksi bersama peserta didik, metode ceramah yang sering Anda pakai terkesan membosankan dan hasil belajar tidak meningkat, meski Anda sudah ikut webinar strategi manajemen kelas. Langkah Anda ialah...", "options": [{"label": "A", "text": "Mengimplementasikan metode pembelajaran sesuai hasil refleksi peserta didik", "score": 4}, {"label": "B", "text": "Meniru strategi manajemen kelas yang digunakan guru lain di kelasnya", "score": 2}, {"label": "C", "text": "Melakukan metode pembelajaran seperti biasa tanpa memperhatikan hasil refleksi", "score": 1}, {"label": "D", "text": "Menganggap kebosanan di kelas hanya sebagai alasan peserta didik", "score": 3}]}, {"no": 70, "section": "Kompetensi Teknis", "text": "Setiap akhir semester Anda selalu memberikan ujian tertulis. Semester ini Anda ingin mengimplementasikan strategi manajemen kelas baru yang dipelajari dari beberapa diklat. Langkah yang Anda lakukan ialah ..", "options": [{"label": "A", "text": "Mengajak peserta didik berlibur di tempat rekreasi dekat sekolah", "score": 1}, {"label": "B", "text": "Memberikan projek tugas akhir kepada peserta didik berdasarkan materi yang telah dipelajari di kelas", "score": 4}, {"label": "C", "text": "Memberikan ujian tertulis seperti semester sebelumnya", "score": 2}, {"label": "D", "text": "Membuat kelompok diskusi dan memberikan tema kepada masing-masing kelompok", "score": 3}]}, {"no": 71, "section": "Kompetensi Teknis", "text": "Orang tua peserta didik mengeluh anaknya malas bangun pagi dan ke sekolah; beberapa guru juga mengeluh peserta didik itu jarang mengerjakan tugas. Langkah yang Anda lakukan ialah...", "options": [{"label": "A", "text": "Memberitahu teman sebaya agar saling mengingatkan mengerjakan PR", "score": 1}, {"label": "B", "text": "Berdiskusi dengan guru dan orang tua peserta didik tentang tindakan yang efektif dilakukan", "score": 4}, {"label": "C", "text": "Memanggil peserta didik tersebut kemudian memberikan hukuman", "score": 2}, {"label": "D", "text": "Memberitahu orang tua agar tegas terhadap anaknya di rumah", "score": 3}]}, {"no": 72, "section": "Kompetensi Teknis", "text": "Beberapa peserta didik terlihat pendiam dalam pembelajaran, padahal keaktifan sangat memengaruhi Capaian Pembelajaran. Untuk melatih keaktifan dan partisipasi peserta didik di kelas, tindakan Anda ialah", "options": [{"label": "A", "text": "Berinovasi menggunakan media pembelajaran yang terbukti mendorong keaktifan peserta didik", "score": 3}, {"label": "B", "text": "Memperbanyak interaksi dan memadukan berbagai metode pembelajaran serta media untuk mendorong keaktifan", "score": 4}, {"label": "C", "text": "Melaksanakan pengajaran seperti biasa dan memberi perhatian khusus dengan lebih banyak berbincang", "score": 2}, {"label": "D", "text": "Menyampaikan materi seperti biasa dan menekankan pentingnya keaktifan pada nilai akhir", "score": 1}]}, {"no": 73, "section": "Kompetensi Teknis", "text": "Proyek gotong royong menanam sayur: tiap kelompok hanya diberi benih dan lokasi, bahan lain harus dipenuhi sendiri. Untuk memperkuat dimensi gotong royong peserta didik di luar proyek, yang akan Anda lakukan ialah...", "options": [{"label": "A", "text": "Meminta orang tua melibatkan anak pada urusan rumah dan mendukung pemenuhan kebutuhan proyek bercocok tanam", "score": 3}, {"label": "B", "text": "Menciptakan situasi di sekolah dan memberikan tugas yang membutuhkan gotong royong", "score": 2}, {"label": "C", "text": "Memuji peserta didik yang aktif dalam proyek di kelas dan kepada orang tuanya", "score": 1}, {"label": "D", "text": "Meminta peserta didik merefleksikan proyek menanam bersama teman-teman dan mendiskusikannya dengan orang tua", "score": 4}]}, {"no": 74, "section": "Kompetensi Teknis", "text": "Anda dikenal sebagai guru yang menyenangkan saat memberikan materi, namun metode Anda dirasa kurang efektif untuk mengasah kreativitas peserta didik. Upaya yang Anda lakukan menghadapi hal itu ialah...", "options": [{"label": "A", "text": "Mempertahankan metode yang sudah biasa digunakan karena dirasa paling efektif", "score": 1}, {"label": "B", "text": "Menginisiasi pembelajaran dengan mind mapping atau bagan pikir secara berkelompok", "score": 4}, {"label": "C", "text": "Mengevaluasi metode pembelajaran yang sudah berlangsung selama satu semester", "score": 3}, {"label": "D", "text": "Memberikan pekerjaan rumah bagi peserta didik untuk mengasah kemandirian mereka", "score": 2}]}, {"no": 75, "section": "Kompetensi Teknis", "text": "Anda diutus sekolah mengikuti diklat selama 7 hari, kelas Anda akan kosong tanpa guru pengganti sehingga berpotensi ribut dan mengganggu kelas lain. Langkah yang Anda lakukan ialah...", "options": [{"label": "A", "text": "Memberikan tugas kepada peserta didik selama tujuh hari ke depan", "score": 3}, {"label": "B", "text": "Memberikan kebebasan kepada peserta didik untuk libur dan belajar mandiri di rumah", "score": 2}, {"label": "C", "text": "Meliburkan peserta didik karena diklat Anda jauh lebih penting", "score": 1}, {"label": "D", "text": "Meminta peserta didik belajar mandiri dan memberikan tugas melalui platform online", "score": 4}]}];
+
+const container = document.getElementById('quiz-container');
+const progressInner = document.getElementById('progress-bar-inner');
+const progressText = document.getElementById('progress-text');
+const submitBtn = document.getElementById('submit-btn');
+const warning = document.getElementById('warning');
+const overlay = document.getElementById('result-overlay');
+const resultScore = document.getElementById('result-score');
+const resultSub = document.getElementById('result-sub');
+const resultClose = document.getElementById('result-close');
+const retryBtn = document.getElementById('retry-btn');
+
+const MAX_SCORE = QUESTIONS.length * 4;
+document.getElementById('progress-text').textContent = `0 dari ${QUESTIONS.length} soal terjawab`;
+
+const answers = {}; // no -> score
+
+function render(){
+  container.innerHTML = '';
+  QUESTIONS.forEach(q => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = 'q-' + q.no;
+
+    const meta = document.createElement('div');
+    meta.className = 'q-meta';
+    meta.textContent = `Soal ${q.no} \u00b7 ${q.section}`;
+    card.appendChild(meta);
+
+    const text = document.createElement('p');
+    text.className = 'q-text';
+    text.textContent = q.text;
+    card.appendChild(text);
+
+    const opts = document.createElement('div');
+    opts.className = 'options';
+
+    q.options.forEach(o => {
+      const label = document.createElement('label');
+      label.className = 'option';
+      label.dataset.no = q.no;
+
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'q' + q.no;
+      input.value = o.score;
+
+      input.addEventListener('change', () => {
+        answers[q.no] = o.score;
+        // update selected styling within this question
+        opts.querySelectorAll('.option').forEach(el => el.classList.remove('selected'));
+        label.classList.add('selected');
+        updateProgress();
+      });
+
+      const labelSpan = document.createElement('span');
+      labelSpan.className = 'option-label';
+      labelSpan.textContent = o.label + '.';
+
+      const textSpan = document.createElement('span');
+      textSpan.className = 'option-text';
+      textSpan.textContent = o.text;
+
+      label.appendChild(input);
+      label.appendChild(labelSpan);
+      label.appendChild(textSpan);
+      opts.appendChild(label);
+    });
+
+    card.appendChild(opts);
+    container.appendChild(card);
+  });
+}
+
+function updateProgress(){
+  const answered = Object.keys(answers).length;
+  const pct = (answered / QUESTIONS.length) * 100;
+  progressInner.style.width = pct + '%';
+  progressText.textContent = `${answered} dari ${QUESTIONS.length} soal terjawab`;
+}
+
+submitBtn.addEventListener('click', () => {
+  const answered = Object.keys(answers).length;
+  if(answered < QUESTIONS.length){
+    warning.style.display = 'block';
+    // scroll to first unanswered
+    const firstUnanswered = QUESTIONS.find(q => !(q.no in answers));
+    if(firstUnanswered){
+      document.getElementById('q-' + firstUnanswered.no).scrollIntoView({behavior:'smooth', block:'center'});
+    }
+    return;
+  }
+  warning.style.display = 'none';
+  const total = Object.values(answers).reduce((a,b) => a+b, 0);
+  resultScore.textContent = `${total} / ${MAX_SCORE}`;
+  resultSub.textContent = `Skor ${total} dari ${MAX_SCORE}`;
+  overlay.style.display = 'flex';
+});
+
+resultClose.addEventListener('click', () => {
+  overlay.style.display = 'none';
+});
+
+retryBtn.addEventListener('click', () => {
+  for(const k in answers) delete answers[k];
+  render();
+  updateProgress();
+  overlay.style.display = 'none';
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+render();
+</script>
+
+</body>
+</html>
